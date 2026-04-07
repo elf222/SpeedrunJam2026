@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://be8qbmt0fe144"]
+
+[ext_resource type="Texture2D" uid="uid://dfsuy0msrk2ty" path="res://assets/green_cell.png" id="2_g2els"]
+[ext_resource type="PackedScene" uid="uid://5bondnfocarb" path="res://components/cell_movement.tscn" id="2_qhqgy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_khinc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_g2els")
+}],
+"loop": true,
+"name": &"djdj",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3vyb7"]
+size = Vector2(64, 20)
+
+[node name="Player" type="CharacterBody2D" unique_id=293702269]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=498762437]
+sprite_frames = SubResource("SpriteFrames_khinc")
+animation = &"djdj"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=356146673]
+shape = SubResource("RectangleShape2D_3vyb7")
+
+[node name="Movement" parent="." unique_id=1321609115 instance=ExtResource("2_qhqgy")]
